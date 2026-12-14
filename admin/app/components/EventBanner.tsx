@@ -21,7 +21,7 @@ export default function EventBanner({
   onEdit,
 }: {
   events: EventItem[];
-  onEdit: (e: EventItem) => void;
+  onEdit?: (e: EventItem) => void;
 }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -75,6 +75,7 @@ export default function EventBanner({
           <span className="font-mono font-extrabold text-orange-300">${cur.price} / person</span>
           <StatusBadge status={cur.status} />
         </div>
+        {onEdit && (
         <button
           onClick={() => onEdit(cur)}
           className="mt-5 inline-flex w-fit items-center gap-2 rounded-lg bg-white/15 px-4 py-2 text-sm font-medium backdrop-blur transition hover:bg-white/30"
@@ -82,6 +83,7 @@ export default function EventBanner({
           <Icon name="edit" className="h-4 w-4" />
           Edit event
         </button>
+        )}
       </div>
 
       <div className="relative hidden w-72 flex-col justify-center gap-2 p-4 lg:flex">

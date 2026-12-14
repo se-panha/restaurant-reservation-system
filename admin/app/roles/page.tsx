@@ -8,17 +8,16 @@ const accent: Record<Role, string> = {
   Manager: "bg-orange-100 text-orange-700",
   Reception: "bg-sky-100 text-sky-700",
   Waiter: "bg-emerald-100 text-emerald-700",
-  Chef: "bg-rose-100 text-rose-700",
 };
 
-const roleIcon: Record<Role, string> = { Manager: "shield", Reception: "reservations", Waiter: "tables", Chef: "foods" };
+const roleIcon: Record<Role, string> = { Manager: "shield", Reception: "reservations", Waiter: "tables" };
 
 export default function RolesPage() {
   return (
     <main className="animate-rise mx-auto max-w-7xl p-8">
       <PageHeader title="Roles" subtitle="What each role can open in the admin panel." />
 
-      <div className="mb-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-8 grid gap-5 sm:grid-cols-3">
         {roles.map((r, i) => (
           <div key={r} style={{ animationDelay: `${i * 80}ms` }} className="animate-rise rounded-xl border border-orange-100 bg-white p-5 shadow-sm">
             <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${accent[r]}`}>

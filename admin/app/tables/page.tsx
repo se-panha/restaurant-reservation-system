@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Drawer, { Field, inputClass } from "../components/Drawer";
+import { useCanManage } from "../components/AuthProvider";
 import Icon from "../components/Icon";
 import PageHeader from "../components/PageHeader";
 
@@ -56,6 +57,7 @@ const zoneStyle: Record<string, string> = {
 };
 
 export default function TablesPage() {
+  const canManage = useCanManage();
   const [tables, setTables] = useState<Table[]>(initial);
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<"cards" | "plan">("cards");
@@ -99,7 +101,7 @@ export default function TablesPage() {
 
   return (
     <main className="animate-rise mx-auto max-w-7xl p-8">
-      <PageHeader title="Tables" subtitle="Floor plan of the restaurant. Click a table to change its status." actionLabel="Add table" onAction={openAdd} />
+      <PageHeader title="Tables" subtitle="Floor plan of the restaurant. Click a table to change its status." actionLabel={canManage ? "Add table" : undefined} onAction={openAdd} />
 
       <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {statuses.map((s) => (
@@ -184,7 +186,7 @@ export default function TablesPage() {
                   ))}
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-stone-100 pt-3 text-xs">
+                {canManage && (<div className="mt-4 flex items-center justify-between border-t border-stone-100 pt-3 text-xs">
                   <button onClick={() => openEdit(t)} className="inline-flex items-center gap-1.5 font-medium text-stone-600 hover:text-orange-700">
                     <Icon name="edit" className="h-3.5 w-3.5" />
                     Edit
@@ -193,7 +195,7 @@ export default function TablesPage() {
                     <Icon name="trash" className="h-3.5 w-3.5" />
                     Delete
                   </button>
-                </div>
+                </div>)}
               </div>
             </div>
           ))}
@@ -229,14 +231,14 @@ export default function TablesPage() {
                         <button onClick={() => cycle(t.id)} title={`${t.status} - click to change`} aria-label={`${t.name}: ${t.status}. Click to change status`} className="block transition hover:scale-105">
                           <PlanTable table={t} />
                         </button>
-                        <div className="absolute -right-3 -top-3 flex gap-0.5 opacity-0 transition group-hover:opacity-100">
+                        {canManage && (<div className="absolute -right-3 -top-3 flex gap-0.5 opacity-0 transition group-hover:opacity-100">
                           <button onClick={() => openEdit(t)} aria-label={`Edit ${t.name}`} className="rounded-lg bg-white p-1.5 text-stone-500 shadow hover:text-orange-700">
                             <Icon name="edit" className="h-3.5 w-3.5" />
                           </button>
                           <button onClick={() => setTables(tables.filter((x) => x.id !== t.id))} aria-label={`Delete ${t.name}`} className="rounded-lg bg-white p-1.5 text-stone-500 shadow hover:text-red-600">
                             <Icon name="trash" className="h-3.5 w-3.5" />
                           </button>
-                        </div>
+                        </div>)}
                       </div>
                     ))}
                     {list.length === 0 && <p className="text-sm text-stone-500">No tables to show here.</p>}

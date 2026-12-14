@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Drawer, { Field, inputClass } from "../components/Drawer";
 import EventBanner from "../components/EventBanner";
+import { useCanManage } from "../components/AuthProvider";
 import Icon from "../components/Icon";
 import ImageBox, { photos } from "../components/ImageBox";
 import PageHeader from "../components/PageHeader";
@@ -19,6 +20,7 @@ const initial: Event[] = [
 ];
 
 export default function EventsPage() {
+  const canManage = useCanManage();
   const [events, setEvents] = useState<Event[]>(initial);
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -57,9 +59,9 @@ export default function EventsPage() {
 
   return (
     <main className="animate-rise mx-auto max-w-7xl p-8">
-      <PageHeader title="Events" subtitle="Special dining events promoted in the mobile app." actionLabel="Add event" onAction={openAdd} />
+      <PageHeader title="Events" subtitle="Special dining events promoted in the mobile app." actionLabel={canManage ? "Add event" : undefined} onAction={openAdd} />
 
-      <EventBanner events={events.filter((x) => x.status !== "Cancelled")} onEdit={openEdit} />
+      <EventBanner events={events.filter((x) => x.status !== "Cancelled")} onEdit={canManage ? openEdit : undefined} />
 
       <h2 className="mb-4 text-lg font-semibold">All events</h2>
       <div className="grid gap-5 lg:grid-cols-3">
@@ -79,14 +81,14 @@ export default function EventsPage() {
               <div className="mt-5 flex items-center justify-between border-t border-stone-100 pt-4 text-sm">
                 <span className="text-stone-600">{e.seats} seats</span>
                 <span className="font-mono font-extrabold text-orange-800">${e.price} / person</span>
-                <div className="flex">
+                {canManage && (<div className="flex">
                   <button onClick={() => openEdit(e)} className="rounded-lg p-2 text-stone-400 hover:bg-orange-50 hover:text-orange-700" aria-label="Edit event">
                     <Icon name="edit" className="h-4 w-4" />
                   </button>
                   <button onClick={() => setEvents(events.filter((x) => x.id !== e.id))} className="rounded-lg p-2 text-stone-400 hover:bg-red-50 hover:text-red-600" aria-label="Delete event">
                     <Icon name="trash" className="h-4 w-4" />
                   </button>
-                </div>
+                </div>)}
               </div>
             </div>
           </div>

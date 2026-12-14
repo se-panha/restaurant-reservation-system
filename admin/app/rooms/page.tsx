@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Drawer, { Field, inputClass } from "../components/Drawer";
+import { useCanManage } from "../components/AuthProvider";
 import Icon from "../components/Icon";
 import ImageBox from "../components/ImageBox";
 import PageHeader from "../components/PageHeader";
@@ -19,6 +20,7 @@ const initial: Room[] = [
 ];
 
 export default function RoomsPage() {
+  const canManage = useCanManage();
   const [rooms, setRooms] = useState<Room[]>(initial);
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -58,7 +60,7 @@ export default function RoomsPage() {
 
   return (
     <main className="animate-rise mx-auto max-w-7xl p-8">
-      <PageHeader title="Rooms" subtitle="Private rooms and floor spaces for group bookings." actionLabel="Add room" onAction={openAdd} />
+      <PageHeader title="Rooms" subtitle="Private rooms and floor spaces for group bookings." actionLabel={canManage ? "Add room" : undefined} onAction={openAdd} />
 
       <div className="grid gap-5 md:grid-cols-2">
         {rooms.map((r, i) => (
@@ -91,6 +93,7 @@ export default function RoomsPage() {
               </div>
               <div className="flex items-center gap-2 border-t border-stone-100 pt-4">
                 <button onClick={() => cycle(r.id)} className="rounded-lg border border-stone-300 px-3 py-1.5 text-sm font-medium hover:bg-stone-50">Change status</button>
+                {canManage && (<>
                 <button onClick={() => openEdit(r)} className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 px-3 py-1.5 text-sm font-medium hover:bg-orange-50 hover:text-orange-700">
                   <Icon name="edit" className="h-3.5 w-3.5" />
                   Edit
@@ -98,6 +101,7 @@ export default function RoomsPage() {
                 <button onClick={() => setRooms(rooms.filter((x) => x.id !== r.id))} className="ml-auto rounded-lg p-2 text-stone-400 hover:bg-red-50 hover:text-red-600" aria-label="Delete room">
                   <Icon name="trash" className="h-4 w-4" />
                 </button>
+                </>)}
               </div>
             </div>
           </div>

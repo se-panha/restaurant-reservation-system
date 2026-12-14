@@ -1,8 +1,8 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { demoAccounts, type SessionUser } from "../lib/auth";
+import { usePathname, useRouter } from "next/navigation";
+import { canManage, demoAccounts, roles, type SessionUser } from "../lib/auth";
 
 const KEY = "ab_admin_user";
 
@@ -21,6 +21,12 @@ export function useAuth() {
   return ctx;
 }
 
+export function useCanManage() {
+  const { user } = useAuth();
+  const pathname = usePathname();
+  return !!user && canManage(user.role, pathname);
+}
+
 export default function AuthProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const [user, setUser] = useState<SessionUser | null>(null);
@@ -29,7 +35,11 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
   useEffect(() => {
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) setUser(JSON.parse(raw));
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (roles.includes(saved.role)) setUser(saved);
+        else localStorage.removeItem(KEY);
+      }
     } catch {}
     setReady(true);
   }, []);

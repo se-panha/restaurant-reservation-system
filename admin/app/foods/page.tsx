@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCanManage } from "../components/AuthProvider";
 import Icon from "../components/Icon";
 
 type Food = {
@@ -39,6 +40,7 @@ const initialFoods: Food[] = [
 ];
 
 export default function FoodsPage() {
+  const canManage = useCanManage();
   const [foods, setFoods] = useState<Food[]>(initialFoods);
   const [name, setName] = useState("");
   const [nameKh, setNameKh] = useState("");
@@ -138,6 +140,7 @@ export default function FoodsPage() {
           <h1 className="text-4xl font-bold tracking-tight [font-family:var(--font-display),Georgia,serif]">Foods</h1>
           <p className="mt-1 text-sm text-stone-500">Manage the dishes shown in the mobile app.</p>
         </div>
+        {canManage && (
         <button
           onClick={openAdd}
           className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-br from-orange-700 via-orange-600 to-amber-700 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-orange-200 transition hover:brightness-110"
@@ -145,6 +148,7 @@ export default function FoodsPage() {
           <Icon name="plus" className="h-4 w-4" />
           Add dish
         </button>
+        )}
       </div>
 
       <div className="mb-8 grid gap-4 sm:grid-cols-3">
@@ -235,6 +239,7 @@ export default function FoodsPage() {
                   )}
                 </td>
                 <td className="px-5 py-3.5 text-right">
+                  {canManage && (<>
                   <button
                     onClick={() => openEdit(food)}
                     aria-label={`Edit ${food.name}`}
@@ -249,6 +254,7 @@ export default function FoodsPage() {
                   >
                     <Icon name="trash" className="h-4 w-4" />
                   </button>
+                  </>)}
                 </td>
               </tr>
             ))}

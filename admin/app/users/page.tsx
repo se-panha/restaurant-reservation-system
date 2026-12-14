@@ -13,14 +13,12 @@ const roleStyle: Record<Role, string> = {
   Manager: "bg-orange-100 text-orange-800",
   Reception: "bg-sky-100 text-sky-800",
   Waiter: "bg-emerald-100 text-emerald-800",
-  Chef: "bg-rose-100 text-rose-800",
 };
 
 const initial: Staff[] = [
   { id: 1, name: "Se Panha", email: "manager@amokbasil.com", phone: "012 345 678", role: "Manager", active: true, lastLogin: "Today, 17:30" },
   { id: 2, name: "Sokha Chan", email: "reception@amokbasil.com", phone: "096 222 111", role: "Reception", active: true, lastLogin: "Today, 09:12" },
   { id: 3, name: "Dara Kim", email: "waiter@amokbasil.com", phone: "077 888 999", role: "Waiter", active: true, lastLogin: "Yesterday, 18:45" },
-  { id: 4, name: "Vuthy Lim", email: "chef@amokbasil.com", phone: "010 456 789", role: "Chef", active: true, lastLogin: "Today, 08:05" },
   { id: 5, name: "Chenda Sok", email: "chenda@amokbasil.com", phone: "015 777 333", role: "Waiter", active: false, lastLogin: "Dec 02, 20:10" },
 ];
 
@@ -63,7 +61,7 @@ export default function UsersPage() {
     <main className="animate-rise mx-auto max-w-7xl p-8">
       <PageHeader title="Staff accounts" subtitle="Create accounts for your team and choose what each person can do." actionLabel="Add staff" onAction={openAdd} />
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-6 grid gap-4 sm:grid-cols-3">
         {roles.map((r) => (
           <div key={r} className="rounded-xl border border-orange-100 bg-white p-5 shadow-sm">
             <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${roleStyle[r]}`}>{r}</span>
