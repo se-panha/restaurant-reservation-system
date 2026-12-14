@@ -50,12 +50,45 @@ export default function FoodsPage() {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
   const [showForm, setShowForm] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
+
+  function resetForm() {
+    setEditingId(null);
+    setName("");
+    setNameKh("");
+    setPrice("");
+    setCategory(categories[0]);
+    setSpice("0");
+    setPrepMinutes("");
+    setImage("");
+  }
+
+  function openAdd() {
+    resetForm();
+    setShowForm(true);
+  }
+
+  function openEdit(f: Food) {
+    setEditingId(f.id);
+    setName(f.name);
+    setNameKh(f.nameKh);
+    setPrice(String(f.price));
+    setCategory(f.category);
+    setSpice(String(f.spice));
+    setPrepMinutes(f.prepMinutes ? String(f.prepMinutes) : "");
+    setImage(f.image);
+    setShowForm(true);
+  }
+
+  function closeForm() {
+    setShowForm(false);
+    resetForm();
+  }
 
   function handleAdd(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim() || !price) return;
-    const newFood: Food = {
-      id: Date.now(),
+    const data = {
       name: name.trim(),
       nameKh: nameKh.trim(),
       price: Number(price),
@@ -64,14 +97,12 @@ export default function FoodsPage() {
       prepMinutes: Number(prepMinutes) || 0,
       image: image.trim(),
     };
-    setFoods([...foods, newFood]);
-    setName("");
-    setNameKh("");
-    setPrice("");
-    setPrepMinutes("");
-    setImage("");
-    setSpice("0");
-    setShowForm(false);
+    if (editingId !== null) {
+      setFoods(foods.map((f) => (f.id === editingId ? { ...f, ...data } : f)));
+    } else {
+      setFoods([...foods, { id: Date.now(), ...data }]);
+    }
+    closeForm();
   }
 
   function handleDelete(id: number) {
@@ -108,7 +139,7 @@ export default function FoodsPage() {
           <p className="mt-1 text-sm text-stone-500">Manage the dishes shown in the mobile app.</p>
         </div>
         <button
-          onClick={() => setShowForm(true)}
+          onClick={openAdd}
           className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-br from-orange-700 via-orange-600 to-amber-700 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-orange-200 transition hover:brightness-110"
         >
           <Icon name="plus" className="h-4 w-4" />
@@ -205,6 +236,13 @@ export default function FoodsPage() {
                 </td>
                 <td className="px-5 py-3.5 text-right">
                   <button
+                    onClick={() => openEdit(food)}
+                    aria-label={`Edit ${food.name}`}
+                    className="rounded-lg p-2 text-stone-400 opacity-0 transition hover:bg-orange-50 hover:text-orange-700 group-hover:opacity-100"
+                  >
+                    <Icon name="edit" className="h-4 w-4" />
+                  </button>
+                  <button
                     onClick={() => handleDelete(food.id)}
                     aria-label={`Delete ${food.name}`}
                     className="rounded-lg p-2 text-stone-400 opacity-0 transition hover:bg-red-50 hover:text-red-600 group-hover:opacity-100"
@@ -230,7 +268,7 @@ export default function FoodsPage() {
       </div>
 
       {showForm && (
-        <div className="animate-fade fixed inset-0 z-50 flex justify-end bg-stone-950/40 backdrop-blur-[2px]" onClick={() => setShowForm(false)}>
+        <div className="animate-fade fixed inset-0 z-50 flex justify-end bg-stone-950/40 backdrop-blur-[2px]" onClick={closeForm}>
           <form
             onSubmit={handleAdd}
             onClick={(e) => e.stopPropagation()}
@@ -238,10 +276,10 @@ export default function FoodsPage() {
           >
             <div className="flex items-center justify-between border-b border-stone-200 px-6 py-4">
               <div>
-                <h2 className="text-lg font-semibold">Add dish</h2>
-                <p className="text-sm text-stone-500">Fill in the details below.</p>
+                <h2 className="text-lg font-semibold">{editingId !== null ? "Edit dish" : "Add dish"}</h2>
+                <p className="text-sm text-stone-500">{editingId !== null ? "Update the details, then save." : "Fill in the details below."}</p>
               </div>
-              <button type="button" onClick={() => setShowForm(false)} className="rounded-lg p-2 text-stone-400 hover:bg-stone-100 hover:text-stone-900">
+              <button type="button" onClick={closeForm} className="rounded-lg p-2 text-stone-400 hover:bg-stone-100 hover:text-stone-900">
                 <Icon name="close" className="h-5 w-5" />
               </button>
             </div>
@@ -293,11 +331,11 @@ export default function FoodsPage() {
             </div>
 
             <div className="flex gap-3 border-t border-stone-200 bg-stone-50 px-6 py-4">
-              <button type="button" onClick={() => setShowForm(false)} className="flex-1 rounded-lg border border-stone-300 bg-white py-2 text-sm font-medium text-stone-700 shadow-sm hover:bg-stone-50">
+              <button type="button" onClick={closeForm} className="flex-1 rounded-lg border border-stone-300 bg-white py-2 text-sm font-medium text-stone-700 shadow-sm hover:bg-stone-50">
                 Cancel
               </button>
               <button type="submit" className="flex-1 rounded-lg bg-gradient-to-br from-orange-700 via-orange-600 to-amber-700 py-2 text-sm font-medium text-white shadow-sm hover:brightness-110">
-                Save dish
+                {editingId !== null ? "Save changes" : "Save dish"}
               </button>
             </div>
           </form>
