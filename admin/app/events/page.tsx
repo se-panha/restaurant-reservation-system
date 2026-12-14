@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Drawer, { Field, inputClass } from "../components/Drawer";
+import EventBanner from "../components/EventBanner";
 import Icon from "../components/Icon";
 import ImageBox, { photos } from "../components/ImageBox";
 import PageHeader from "../components/PageHeader";
@@ -58,6 +59,9 @@ export default function EventsPage() {
     <main className="animate-rise mx-auto max-w-7xl p-8">
       <PageHeader title="Events" subtitle="Special dining events promoted in the mobile app." actionLabel="Add event" onAction={openAdd} />
 
+      <EventBanner events={events.filter((x) => x.status !== "Cancelled")} onEdit={openEdit} />
+
+      <h2 className="mb-4 text-lg font-semibold">All events</h2>
       <div className="grid gap-5 lg:grid-cols-3">
         {events.map((e, i) => (
           <div key={e.id} style={{ animationDelay: `${i * 100}ms` }} className="animate-rise flex flex-col overflow-hidden rounded-xl border border-orange-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">

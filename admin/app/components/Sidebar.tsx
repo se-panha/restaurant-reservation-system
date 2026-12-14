@@ -7,7 +7,10 @@ import Icon from "./Icon";
 const sections = [
   {
     title: "Overview",
-    links: [{ href: "/dashboard", label: "Dashboard", icon: "dashboard" }],
+    links: [
+      { href: "/dashboard", label: "Dashboard", icon: "dashboard" },
+      { href: "/reports", label: "Reports", icon: "chart" },
+    ],
   },
   {
     title: "Menu",
