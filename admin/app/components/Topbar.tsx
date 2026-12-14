@@ -22,7 +22,7 @@ export default function Topbar() {
         </button>
         <div className="h-6 w-px bg-stone-200" />
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-600 text-xs font-semibold text-white">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-orange-700 via-orange-600 to-amber-700 text-xs font-semibold text-white">
             SP
           </div>
           <span className="text-sm font-medium">Se Panha</span>

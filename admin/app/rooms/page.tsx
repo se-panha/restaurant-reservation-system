@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Icon from "../components/Icon";
 import PageHeader from "../components/PageHeader";
+import ImageBox from "../components/ImageBox";
 import StatusBadge from "../components/StatusBadge";
 
 type Room = { id: number; name: string; capacity: number; price: number; features: string[]; status: string };
@@ -27,15 +28,17 @@ export default function RoomsPage() {
   }
 
   return (
-    <main className="mx-auto max-w-7xl p-8">
+    <main className="animate-rise mx-auto max-w-7xl p-8">
       <PageHeader title="Rooms" subtitle="Private rooms and floor spaces for group bookings." actionLabel="Add room" onAction={add} />
 
       <div className="grid gap-5 md:grid-cols-2">
-        {rooms.map((r) => (
-          <div key={r.id} className="rounded-lg border border-orange-100 bg-white p-6 shadow-sm">
+        {rooms.map((r, i) => (
+          <div key={r.id} style={{ animationDelay: `${i * 90}ms` }} className="animate-rise overflow-hidden rounded-xl border border-orange-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+            <ImageBox alt={r.name} className="h-40" />
+            <div className="p-6">
             <div className="mb-4 flex items-start justify-between">
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-orange-100 text-orange-600">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
                   <Icon name="rooms" className="h-5 w-5" />
                 </span>
                 <h3 className="text-2xl font-bold [font-family:var(--font-display),Georgia,serif]">{r.name}</h3>
@@ -49,7 +52,7 @@ export default function RoomsPage() {
               </div>
               <div>
                 <p className="text-stone-500">Price</p>
-                <p className="text-lg font-semibold text-orange-700">${r.price}/hour</p>
+                <p className="text-lg font-mono font-extrabold text-orange-800">${r.price}/hour</p>
               </div>
             </div>
             <div className="mb-5 flex flex-wrap gap-2">
@@ -58,10 +61,11 @@ export default function RoomsPage() {
               ))}
             </div>
             <div className="flex gap-2 border-t border-stone-100 pt-4">
-              <button onClick={() => cycle(r.id)} className="rounded-md border border-stone-300 px-3 py-1.5 text-sm font-medium hover:bg-stone-50">Change status</button>
-              <button onClick={() => setRooms(rooms.filter((x) => x.id !== r.id))} className="ml-auto rounded-md p-2 text-stone-400 hover:bg-red-50 hover:text-red-600" aria-label="Delete room">
+              <button onClick={() => cycle(r.id)} className="rounded-lg border border-stone-300 px-3 py-1.5 text-sm font-medium hover:bg-stone-50">Change status</button>
+              <button onClick={() => setRooms(rooms.filter((x) => x.id !== r.id))} className="ml-auto rounded-lg p-2 text-stone-400 hover:bg-red-50 hover:text-red-600" aria-label="Delete room">
                 <Icon name="trash" className="h-4 w-4" />
               </button>
+            </div>
             </div>
           </div>
         ))}

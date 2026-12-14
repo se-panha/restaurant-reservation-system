@@ -17,13 +17,25 @@ type Food = {
 const IMG = "https://restaurant-app-alpha-two.vercel.app/assets/images/";
 
 const categories = ["Khmer", "Western", "Chinese", "Drinks & Desserts"];
+const catEmoji: Record<string, string> = {
+  All: "🌟",
+  Khmer: "🍲",
+  Western: "🍕",
+  Chinese: "🥟",
+  "Drinks & Desserts": "🍹",
+};
 
 const initialFoods: Food[] = [
-  { id: 1, name: "Royal Fish Amok", nameKh: "អាម៉ុកត្រីបុរាណ", price: 8.0, category: "Khmer", spice: 2, prepMinutes: 20 , image: IMG + "hero_fish_amok_1791008494075.jpg" },
-  { id: 2, name: "Kampot Pepper Beef Lok Lak", nameKh: "ឡុកឡាក់សាច់គោម្រេចកំពត", price: 9.5, category: "Khmer", spice: 1, prepMinutes: 15 , image: IMG + "food_beef_loklak_1791008513667.jpg" },
-  { id: 3, name: "Neapolitan Margherita Pizza", nameKh: "ភីហ្សាម៉ាហ្គារីតា", price: 11.5, category: "Western", spice: 0, prepMinutes: 15 , image: IMG + "food_woodfired_pizza_1791008525159.jpg" },
-  { id: 4, name: "Imperial Dim Sum Basket", nameKh: "", price: 8.5, category: "Chinese", spice: 1, prepMinutes: 12 , image: IMG + "food_dim_sum_1791008539070.jpg" },
-  { id: 5, name: "Phnom Penh Iced Milk Coffee", nameKh: "", price: 2.75, category: "Drinks & Desserts", spice: 0, prepMinutes: 5 , image: "" },
+  { id: 1, name: "Royal Fish Amok", nameKh: "អាម៉ុកត្រីបុរាណ", price: 8.0, category: "Khmer", spice: 2, prepMinutes: 20, image: IMG + "hero_fish_amok_1791008494075.jpg" },
+  { id: 2, name: "Kampot Pepper Beef Lok Lak", nameKh: "ឡុកឡាក់សាច់គោម្រេចកំពត", price: 9.5, category: "Khmer", spice: 1, prepMinutes: 15, image: IMG + "food_beef_loklak_1791008513667.jpg" },
+  { id: 3, name: "Wok-Fried Kampot Pepper Crab", nameKh: "ក្តាមឆាម្រេចខ្ចីកំពត", price: 14.0, category: "Khmer", spice: 2, prepMinutes: 18, image: IMG + "food_kampot_crab_1791012860768.jpg" },
+  { id: 4, name: "Neapolitan Margherita Pizza", nameKh: "ភីហ្សាម៉ាហ្គារីតា", price: 11.5, category: "Western", spice: 0, prepMinutes: 15, image: IMG + "food_woodfired_pizza_1791008525159.jpg" },
+  { id: 5, name: "Truffle Wild Mushroom Tagliatelle", nameKh: "", price: 13.5, category: "Western", spice: 0, prepMinutes: 15, image: IMG + "food_truffle_pasta_1791012882536.jpg" },
+  { id: 6, name: "Imperial Dim Sum Basket", nameKh: "", price: 8.5, category: "Chinese", spice: 1, prepMinutes: 12, image: IMG + "food_dim_sum_1791008539070.jpg" },
+  { id: 7, name: "Crispy Roasted Peking Duck", nameKh: "", price: 18.5, category: "Chinese", spice: 0, prepMinutes: 25, image: IMG + "food_peking_duck_1791012848187.jpg" },
+  { id: 8, name: "Royal Mango Sticky Rice", nameKh: "", price: 5.5, category: "Drinks & Desserts", spice: 0, prepMinutes: 8, image: IMG + "food_mango_sticky_rice_1791012871422.jpg" },
+  { id: 9, name: "Angkor Sunset Passion Cocktail", nameKh: "", price: 6.5, category: "Drinks & Desserts", spice: 0, prepMinutes: 6, image: IMG + "drinks_signature_cocktail_1791008552489.jpg" },
+  { id: 10, name: "Phnom Penh Iced Milk Coffee", nameKh: "", price: 2.75, category: "Drinks & Desserts", spice: 0, prepMinutes: 5, image: "" },
 ];
 
 export default function FoodsPage() {
@@ -67,7 +79,7 @@ export default function FoodsPage() {
   }
 
   const input =
-    "w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 shadow-sm outline-none transition placeholder:text-stone-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20";
+    "w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 shadow-sm outline-none transition placeholder:text-stone-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20";
 
   const dot: Record<string, string> = {
     Khmer: "bg-orange-500",
@@ -89,7 +101,7 @@ export default function FoodsPage() {
   ];
 
   return (
-    <main className="mx-auto max-w-7xl p-8">
+    <main className="animate-rise mx-auto max-w-7xl p-8">
       <div className="mb-8 flex items-start justify-between">
         <div>
           <h1 className="text-4xl font-bold tracking-tight [font-family:var(--font-display),Georgia,serif]">Foods</h1>
@@ -97,7 +109,7 @@ export default function FoodsPage() {
         </div>
         <button
           onClick={() => setShowForm(true)}
-          className="inline-flex items-center gap-2 rounded-md bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-orange-200 transition hover:from-orange-600 hover:to-orange-700"
+          className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-br from-orange-700 via-orange-600 to-amber-700 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-orange-200 transition hover:brightness-110"
         >
           <Icon name="plus" className="h-4 w-4" />
           Add dish
@@ -105,18 +117,18 @@ export default function FoodsPage() {
       </div>
 
       <div className="mb-8 grid gap-4 sm:grid-cols-3">
-        {stats.map((st) => (
-          <div key={st.label} className="rounded-lg border border-orange-100 bg-white p-5 shadow-sm">
+        {stats.map((st, i) => (
+          <div key={st.label} style={{ animationDelay: `${i * 90}ms` }} className="animate-rise rounded-xl border border-orange-100 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium text-stone-500">{st.label}</p>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100 text-orange-600"><Icon name={st.icon} className="h-4 w-4" /></span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-orange-100 text-orange-600"><Icon name={st.icon} className="h-4 w-4" /></span>
             </div>
             <p className="mt-2 text-3xl font-semibold tracking-tight tabular-nums">{st.value}</p>
           </div>
         ))}
       </div>
 
-      <div className="rounded-lg border border-orange-100 bg-white shadow-sm">
+      <div className="rounded-xl border border-orange-100 bg-white shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-orange-100 p-4">
           <div className="relative w-72">
             <Icon name="search" className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-stone-400" />
@@ -127,16 +139,16 @@ export default function FoodsPage() {
               className={`${input} pl-9`}
             />
           </div>
-          <div className="inline-flex rounded-md border border-orange-100 bg-orange-50/50 p-0.5">
+          <div className="inline-flex rounded-lg border border-orange-100 bg-orange-50/50 p-0.5">
             {["All", ...categories].map((c) => (
               <button
                 key={c}
                 onClick={() => setFilter(c)}
                 className={`rounded px-3 py-1.5 text-sm font-medium transition ${
-                  filter === c ? "bg-orange-600 text-white shadow-sm" : "text-stone-600 hover:text-orange-700"
+                  filter === c ? "bg-gradient-to-br from-orange-700 via-orange-600 to-amber-700 text-white shadow-sm" : "text-stone-600 hover:text-orange-700"
                 }`}
               >
-                {c}
+                {catEmoji[c]} {c}
               </button>
             ))}
           </div>
@@ -154,16 +166,16 @@ export default function FoodsPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-stone-100">
-            {visible.map((food) => (
-              <tr key={food.id} className="group transition hover:bg-orange-50/40">
+            {visible.map((food, i) => (
+              <tr key={food.id} style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }} className="animate-rise group transition hover:bg-orange-50/40">
                 <td className="px-5 py-3.5">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-orange-50 text-orange-600">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-orange-50 text-orange-600">
                       {food.image ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={food.image} alt={food.name} className="h-full w-full object-cover" />
                       ) : (
-                        <Icon name="foods" className="h-5 w-5" />
+                        <span className="text-xl">{catEmoji[food.category] ?? "🍽️"}</span>
                       )}
                     </div>
                     <div className="min-w-0">
@@ -174,21 +186,12 @@ export default function FoodsPage() {
                 </td>
                 <td className="px-5 py-3.5">
                   <span className="inline-flex items-center gap-2 rounded-full border border-stone-200 px-2.5 py-1 text-xs font-medium text-stone-700">
-                    <span className={`h-1.5 w-1.5 rounded-full ${dot[food.category] ?? "bg-stone-400"}`} />
-                    {food.category}
+                    {catEmoji[food.category]} {food.category}
                   </span>
                 </td>
-                <td className="px-5 py-3.5 text-right font-semibold tabular-nums text-orange-700">${food.price.toFixed(2)}</td>
+                <td className="px-5 py-3.5 text-right font-mono font-extrabold tabular-nums text-orange-800">${food.price.toFixed(2)}</td>
                 <td className="px-5 py-3.5">
-                  <div className="flex gap-0.5">
-                    {[1, 2, 3].map((n) => (
-                      <Icon
-                        key={n}
-                        name="flame"
-                        className={`h-4 w-4 ${n <= food.spice ? "text-red-500" : "text-stone-200"}`}
-                      />
-                    ))}
-                  </div>
+                  {food.spice ? <span className="text-sm">{"🌶️".repeat(food.spice)}</span> : <span className="text-stone-300">-</span>}
                 </td>
                 <td className="px-5 py-3.5 text-stone-600">
                   {food.prepMinutes ? (
@@ -204,7 +207,7 @@ export default function FoodsPage() {
                   <button
                     onClick={() => handleDelete(food.id)}
                     aria-label={`Delete ${food.name}`}
-                    className="rounded-md p-2 text-stone-400 opacity-0 transition hover:bg-red-50 hover:text-red-600 group-hover:opacity-100"
+                    className="rounded-lg p-2 text-stone-400 opacity-0 transition hover:bg-red-50 hover:text-red-600 group-hover:opacity-100"
                   >
                     <Icon name="trash" className="h-4 w-4" />
                   </button>
@@ -227,18 +230,18 @@ export default function FoodsPage() {
       </div>
 
       {showForm && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-stone-950/40 backdrop-blur-[2px]" onClick={() => setShowForm(false)}>
+        <div className="animate-fade fixed inset-0 z-50 flex justify-end bg-stone-950/40 backdrop-blur-[2px]" onClick={() => setShowForm(false)}>
           <form
             onSubmit={handleAdd}
             onClick={(e) => e.stopPropagation()}
-            className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+            className="animate-slide-in flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-stone-200 px-6 py-4">
               <div>
                 <h2 className="text-lg font-semibold">Add dish</h2>
                 <p className="text-sm text-stone-500">Fill in the details below.</p>
               </div>
-              <button type="button" onClick={() => setShowForm(false)} className="rounded-md p-2 text-stone-400 hover:bg-stone-100 hover:text-stone-900">
+              <button type="button" onClick={() => setShowForm(false)} className="rounded-lg p-2 text-stone-400 hover:bg-stone-100 hover:text-stone-900">
                 <Icon name="close" className="h-5 w-5" />
               </button>
             </div>
@@ -257,7 +260,7 @@ export default function FoodsPage() {
                 <input value={image} onChange={(e) => setImage(e.target.value)} placeholder="https://..." className={`${input} mt-1.5`} />
                 {image && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={image} alt="Preview" className="mt-3 h-32 w-full rounded-lg object-cover" />
+                  <img src={image} alt="Preview" className="mt-3 h-32 w-full rounded-xl object-cover" />
                 )}
               </label>
               <div className="grid grid-cols-2 gap-4">
@@ -290,10 +293,10 @@ export default function FoodsPage() {
             </div>
 
             <div className="flex gap-3 border-t border-stone-200 bg-stone-50 px-6 py-4">
-              <button type="button" onClick={() => setShowForm(false)} className="flex-1 rounded-md border border-stone-300 bg-white py-2 text-sm font-medium text-stone-700 shadow-sm hover:bg-stone-50">
+              <button type="button" onClick={() => setShowForm(false)} className="flex-1 rounded-lg border border-stone-300 bg-white py-2 text-sm font-medium text-stone-700 shadow-sm hover:bg-stone-50">
                 Cancel
               </button>
-              <button type="submit" className="flex-1 rounded-md bg-orange-600 py-2 text-sm font-medium text-white shadow-sm hover:bg-orange-700">
+              <button type="submit" className="flex-1 rounded-lg bg-gradient-to-br from-orange-700 via-orange-600 to-amber-700 py-2 text-sm font-medium text-white shadow-sm hover:brightness-110">
                 Save dish
               </button>
             </div>

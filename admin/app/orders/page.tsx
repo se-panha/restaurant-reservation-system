@@ -28,23 +28,23 @@ export default function OrdersPage() {
   const nextLabel: Record<string, string> = { Pending: "Start preparing", Preparing: "Mark ready", Ready: "Mark served" };
 
   return (
-    <main className="mx-auto max-w-7xl p-8">
+    <main className="animate-rise mx-auto max-w-7xl p-8">
       <PageHeader title="Orders" subtitle="Track food orders from the kitchen to the table." />
 
       <div className="mb-6 grid gap-4 sm:grid-cols-4">
         {flow.map((s) => (
-          <div key={s} className="rounded-lg border border-orange-100 bg-white p-5 shadow-sm">
+          <div key={s} className="rounded-xl border border-orange-100 bg-white p-5 shadow-sm">
             <StatusBadge status={s} />
             <p className="mt-3 text-3xl font-semibold tabular-nums">{orders.filter((o) => o.status === s).length}</p>
           </div>
         ))}
       </div>
 
-      <div className="rounded-lg border border-orange-100 bg-white shadow-sm">
+      <div className="rounded-xl border border-orange-100 bg-white shadow-sm">
         <div className="border-b border-orange-100 p-4">
-          <div className="inline-flex rounded-md border border-orange-100 bg-orange-50/50 p-0.5">
+          <div className="inline-flex rounded-lg border border-orange-100 bg-orange-50/50 p-0.5">
             {["All", ...flow].map((f) => (
-              <button key={f} onClick={() => setFilter(f)} className={`rounded px-3 py-1.5 text-sm font-medium transition ${filter === f ? "bg-orange-600 text-white shadow-sm" : "text-stone-600 hover:text-orange-700"}`}>
+              <button key={f} onClick={() => setFilter(f)} className={`rounded px-3 py-1.5 text-sm font-medium transition ${filter === f ? "bg-gradient-to-br from-orange-700 via-orange-600 to-amber-700 text-white shadow-sm" : "text-stone-600 hover:text-orange-700"}`}>
                 {f}
               </button>
             ))}
@@ -70,10 +70,10 @@ export default function OrdersPage() {
                 <td className="max-w-xs px-5 py-3.5 text-stone-600">{o.items}</td>
                 <td className="px-5 py-3.5 text-stone-600">{o.place}</td>
                 <td className="px-5 py-3.5"><StatusBadge status={o.status} /></td>
-                <td className="px-5 py-3.5 text-right font-semibold tabular-nums text-orange-700">${o.total.toFixed(2)}</td>
+                <td className="px-5 py-3.5 text-right font-mono font-extrabold tabular-nums text-orange-800">${o.total.toFixed(2)}</td>
                 <td className="px-5 py-3.5 text-right">
                   {o.status !== "Served" && (
-                    <button onClick={() => advance(o.id)} className="rounded-md bg-orange-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-orange-700">
+                    <button onClick={() => advance(o.id)} className="rounded-lg bg-gradient-to-br from-orange-700 via-orange-600 to-amber-700 px-3 py-1.5 text-xs font-medium text-white hover:brightness-110">
                       {nextLabel[o.status]}
                     </button>
                   )}

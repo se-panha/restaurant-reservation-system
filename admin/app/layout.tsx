@@ -32,7 +32,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} h-full antialiased`}
     >
       <body className="min-h-full">
-        <div className="flex min-h-screen bg-[#faf8f5] text-stone-900 antialiased">
+        <div
+          className="flex min-h-screen bg-[#faf8f5] text-stone-900 antialiased"
+          style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' }}
+        >
           <Sidebar />
           <div className="min-w-0 flex-1">
             <Topbar />

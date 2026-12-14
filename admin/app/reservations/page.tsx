@@ -25,14 +25,14 @@ export default function ReservationsPage() {
   const visible = items.filter((r) => filter === "All" || r.status === filter);
 
   return (
-    <main className="mx-auto max-w-7xl p-8">
+    <main className="animate-rise mx-auto max-w-7xl p-8">
       <PageHeader title="Reservations" subtitle="Review and confirm table and room bookings." />
 
-      <div className="rounded-lg border border-orange-100 bg-white shadow-sm">
+      <div className="rounded-xl border border-orange-100 bg-white shadow-sm">
         <div className="flex items-center justify-between border-b border-orange-100 p-4">
-          <div className="inline-flex rounded-md border border-orange-100 bg-orange-50/50 p-0.5">
+          <div className="inline-flex rounded-lg border border-orange-100 bg-orange-50/50 p-0.5">
             {["All", "Pending", "Confirmed", "Cancelled"].map((f) => (
-              <button key={f} onClick={() => setFilter(f)} className={`rounded px-3 py-1.5 text-sm font-medium transition ${filter === f ? "bg-orange-600 text-white shadow-sm" : "text-stone-600 hover:text-orange-700"}`}>
+              <button key={f} onClick={() => setFilter(f)} className={`rounded px-3 py-1.5 text-sm font-medium transition ${filter === f ? "bg-gradient-to-br from-orange-700 via-orange-600 to-amber-700 text-white shadow-sm" : "text-stone-600 hover:text-orange-700"}`}>
                 {f}
               </button>
             ))}
@@ -66,8 +66,8 @@ export default function ReservationsPage() {
                 <td className="px-5 py-3.5 text-right">
                   {r.status === "Pending" && (
                     <div className="flex justify-end gap-2">
-                      <button onClick={() => setStatus(r.id, "Confirmed")} className="rounded-md bg-orange-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-orange-700">Confirm</button>
-                      <button onClick={() => setStatus(r.id, "Cancelled")} className="rounded-md border border-stone-300 px-3 py-1.5 text-xs font-medium hover:bg-stone-50">Decline</button>
+                      <button onClick={() => setStatus(r.id, "Confirmed")} className="rounded-lg bg-gradient-to-br from-orange-700 via-orange-600 to-amber-700 px-3 py-1.5 text-xs font-medium text-white hover:brightness-110">Confirm</button>
+                      <button onClick={() => setStatus(r.id, "Cancelled")} className="rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-medium hover:bg-stone-50">Decline</button>
                     </div>
                   )}
                 </td>

@@ -34,7 +34,7 @@ export default function Sidebar() {
   return (
     <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-orange-100 bg-white text-stone-600 lg:flex">
       <div className="flex h-16 items-center gap-3 border-b border-orange-100 px-5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-orange-500 to-orange-700 text-sm font-bold text-white shadow-sm">
+        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-orange-700 via-orange-600 to-amber-700 text-sm font-bold text-white shadow-sm">
           A
         </div>
         <span className="text-xl font-bold tracking-wide text-stone-900 [font-family:var(--font-display),Georgia,serif]">Amok &amp; Basil</span>
@@ -53,7 +53,7 @@ export default function Sidebar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`group relative flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                    className={`group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                       active
                         ? "bg-orange-50 text-orange-700"
                         : "text-stone-600 hover:bg-orange-50/60 hover:text-orange-700"

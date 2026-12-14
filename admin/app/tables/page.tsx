@@ -37,32 +37,32 @@ export default function TablesPage() {
   const count = (s: string) => tables.filter((t) => t.status === s).length;
 
   return (
-    <main className="mx-auto max-w-7xl p-8">
+    <main className="animate-rise mx-auto max-w-7xl p-8">
       <PageHeader title="Tables" subtitle="Floor tables customers can book. Click a table to change its status." actionLabel="Add table" onAction={add} />
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         {statuses.map((s) => (
-          <div key={s} className="rounded-lg border border-orange-100 bg-white p-5 shadow-sm">
+          <div key={s} className="rounded-xl border border-orange-100 bg-white p-5 shadow-sm">
             <StatusBadge status={s} />
             <p className="mt-3 text-3xl font-semibold tabular-nums">{count(s)}</p>
           </div>
         ))}
       </div>
 
-      <div className="mb-5 inline-flex rounded-md border border-orange-100 bg-orange-50/50 p-0.5">
+      <div className="mb-5 inline-flex rounded-lg border border-orange-100 bg-orange-50/50 p-0.5">
         {["All", ...areas].map((a) => (
-          <button key={a} onClick={() => setArea(a)} className={`rounded px-3 py-1.5 text-sm font-medium transition ${area === a ? "bg-orange-600 text-white shadow-sm" : "text-stone-600 hover:text-orange-700"}`}>
+          <button key={a} onClick={() => setArea(a)} className={`rounded px-3 py-1.5 text-sm font-medium transition ${area === a ? "bg-gradient-to-br from-orange-700 via-orange-600 to-amber-700 text-white shadow-sm" : "text-stone-600 hover:text-orange-700"}`}>
             {a}
           </button>
         ))}
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {visible.map((t) => (
-          <button key={t.id} onClick={() => cycle(t.id)} className="group rounded-lg border border-orange-100 bg-white p-5 text-left shadow-sm transition hover:border-orange-300 hover:shadow-md">
+        {visible.map((t, i) => (
+          <button key={t.id} onClick={() => cycle(t.id)} style={{ animationDelay: `${i * 60}ms` }} className="animate-rise group rounded-xl border border-orange-100 bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:border-orange-300 hover:shadow-md">
             <div className="mb-4 flex items-center justify-between">
               <span className="text-2xl font-bold [font-family:var(--font-display),Georgia,serif]">{t.name}</span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-100 text-orange-600">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
                 <Icon name="tables" className="h-4 w-4" />
               </span>
             </div>

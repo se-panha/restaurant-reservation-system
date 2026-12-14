@@ -22,7 +22,7 @@ export default function PageHeader({
       {actionLabel && (
         <button
           onClick={onAction}
-          className="inline-flex items-center gap-2 rounded-md bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-orange-200 transition hover:from-orange-600 hover:to-orange-700"
+          className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-br from-orange-700 via-orange-600 to-amber-700 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-orange-200 transition hover:brightness-110"
         >
           <Icon name="plus" className="h-4 w-4" />
           {actionLabel}
