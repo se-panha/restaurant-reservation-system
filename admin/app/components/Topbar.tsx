@@ -1,10 +1,12 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useAuth } from "./AuthProvider";
 import Icon from "./Icon";
 
 export default function Topbar() {
   const pathname = usePathname();
+  const { user, logout } = useAuth();
   const page = pathname.replace("/", "") || "dashboard";
   const title = page.charAt(0).toUpperCase() + page.slice(1);
 
@@ -23,10 +25,17 @@ export default function Topbar() {
         <div className="h-6 w-px bg-stone-200" />
         <div className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-orange-700 via-orange-600 to-amber-700 text-xs font-semibold text-white">
-            SP
+            {user?.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
           </div>
-          <span className="text-sm font-medium">Se Panha</span>
+          <div className="leading-tight">
+            <p className="text-sm font-medium">{user?.name}</p>
+            <p className="text-[11px] text-stone-500">{user?.role}</p>
+          </div>
         </div>
+        <button onClick={logout} className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 px-3 py-1.5 text-sm font-medium text-stone-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600">
+          <Icon name="logout" className="h-4 w-4" />
+          Log out
+        </button>
       </div>
     </header>
   );

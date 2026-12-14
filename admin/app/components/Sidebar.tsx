@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { canAccess } from "../lib/auth";
+import { useAuth } from "./AuthProvider";
 import Icon from "./Icon";
 
 const sections = [
@@ -29,10 +31,18 @@ const sections = [
       { href: "/events", label: "Events", icon: "events" },
     ],
   },
+  {
+    title: "Admin",
+    links: [
+      { href: "/users", label: "Staff accounts", icon: "users" },
+      { href: "/roles", label: "Roles", icon: "shield" },
+    ],
+  },
 ];
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const { user, logout } = useAuth();
 
   return (
     <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-orange-100 bg-white text-stone-600 lg:flex">
@@ -44,7 +54,10 @@ export default function Sidebar() {
       </div>
 
       <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-5">
-        {sections.map((section) => (
+        {sections
+          .map((section) => ({ ...section, links: section.links.filter((l) => user && canAccess(user.role, l.href)) }))
+          .filter((section) => section.links.length > 0)
+          .map((section) => (
           <div key={section.title}>
             <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
               {section.title}
@@ -80,13 +93,16 @@ export default function Sidebar() {
 
       <div className="border-t border-orange-100 p-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-orange-100 text-xs font-semibold text-orange-700">
-            SP
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-orange-100 text-xs font-semibold text-orange-700">
+            {user?.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
           </div>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-medium text-stone-900">Se Panha</p>
-            <p className="truncate text-xs text-stone-500">Manager</p>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-medium text-stone-900">{user?.name}</p>
+            <p className="truncate text-xs text-stone-500">{user?.role}</p>
           </div>
+          <button onClick={logout} aria-label="Log out" title="Log out" className="rounded-lg p-2 text-stone-400 transition hover:bg-red-50 hover:text-red-600">
+            <Icon name="logout" className="h-4 w-4" />
+          </button>
         </div>
       </div>
     </aside>
