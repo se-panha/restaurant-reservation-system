@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "../components/Icon";
 
 type Food = {
   id: number;
@@ -10,16 +11,19 @@ type Food = {
   category: string;
   spice: number; // 0 = not spicy, 3 = very spicy
   prepMinutes: number;
+  image: string;
 };
+
+const IMG = "https://restaurant-app-alpha-two.vercel.app/assets/images/";
 
 const categories = ["Khmer", "Western", "Chinese", "Drinks & Desserts"];
 
 const initialFoods: Food[] = [
-  { id: 1, name: "Royal Fish Amok", nameKh: "អាម៉ុកត្រីបុរាណ", price: 8.0, category: "Khmer", spice: 2, prepMinutes: 20 },
-  { id: 2, name: "Kampot Pepper Beef Lok Lak", nameKh: "ឡុកឡាក់សាច់គោម្រេចកំពត", price: 9.5, category: "Khmer", spice: 1, prepMinutes: 15 },
-  { id: 3, name: "Neapolitan Margherita Pizza", nameKh: "ភីហ្សាម៉ាហ្គារីតា", price: 11.5, category: "Western", spice: 0, prepMinutes: 15 },
-  { id: 4, name: "Imperial Dim Sum Basket", nameKh: "", price: 8.5, category: "Chinese", spice: 1, prepMinutes: 12 },
-  { id: 5, name: "Phnom Penh Iced Milk Coffee", nameKh: "", price: 2.75, category: "Drinks & Desserts", spice: 0, prepMinutes: 5 },
+  { id: 1, name: "Royal Fish Amok", nameKh: "អាម៉ុកត្រីបុរាណ", price: 8.0, category: "Khmer", spice: 2, prepMinutes: 20 , image: IMG + "hero_fish_amok_1791008494075.jpg" },
+  { id: 2, name: "Kampot Pepper Beef Lok Lak", nameKh: "ឡុកឡាក់សាច់គោម្រេចកំពត", price: 9.5, category: "Khmer", spice: 1, prepMinutes: 15 , image: IMG + "food_beef_loklak_1791008513667.jpg" },
+  { id: 3, name: "Neapolitan Margherita Pizza", nameKh: "ភីហ្សាម៉ាហ្គារីតា", price: 11.5, category: "Western", spice: 0, prepMinutes: 15 , image: IMG + "food_woodfired_pizza_1791008525159.jpg" },
+  { id: 4, name: "Imperial Dim Sum Basket", nameKh: "", price: 8.5, category: "Chinese", spice: 1, prepMinutes: 12 , image: IMG + "food_dim_sum_1791008539070.jpg" },
+  { id: 5, name: "Phnom Penh Iced Milk Coffee", nameKh: "", price: 2.75, category: "Drinks & Desserts", spice: 0, prepMinutes: 5 , image: "" },
 ];
 
 export default function FoodsPage() {
@@ -30,6 +34,10 @@ export default function FoodsPage() {
   const [category, setCategory] = useState(categories[0]);
   const [spice, setSpice] = useState("0");
   const [prepMinutes, setPrepMinutes] = useState("");
+  const [image, setImage] = useState("");
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState("All");
+  const [showForm, setShowForm] = useState(false);
 
   function handleAdd(e: React.FormEvent) {
     e.preventDefault();
@@ -42,13 +50,16 @@ export default function FoodsPage() {
       category,
       spice: Number(spice),
       prepMinutes: Number(prepMinutes) || 0,
+      image: image.trim(),
     };
     setFoods([...foods, newFood]);
     setName("");
     setNameKh("");
     setPrice("");
     setPrepMinutes("");
+    setImage("");
     setSpice("0");
+    setShowForm(false);
   }
 
   function handleDelete(id: number) {
@@ -56,89 +67,239 @@ export default function FoodsPage() {
   }
 
   const input =
-    "rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200";
+    "w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 shadow-sm outline-none transition placeholder:text-stone-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20";
 
-  const badge: Record<string, string> = {
-    Khmer: "bg-orange-100 text-orange-700",
-    Western: "bg-sky-100 text-sky-700",
-    Chinese: "bg-red-100 text-red-700",
-    "Drinks & Desserts": "bg-emerald-100 text-emerald-700",
+  const dot: Record<string, string> = {
+    Khmer: "bg-orange-500",
+    Western: "bg-sky-500",
+    Chinese: "bg-rose-500",
+    "Drinks & Desserts": "bg-emerald-500",
   };
 
+  const visible = foods.filter(
+    (f) =>
+      (filter === "All" || f.category === filter) &&
+      (f.name + f.nameKh).toLowerCase().includes(search.toLowerCase()),
+  );
+  const avg = foods.length ? foods.reduce((sum, f) => sum + f.price, 0) / foods.length : 0;
+  const stats = [
+    { label: "Total dishes", value: String(foods.length), icon: "foods" },
+    { label: "Average price", value: `$${avg.toFixed(2)}`, icon: "dollar" },
+    { label: "Categories", value: String(categories.length), icon: "categories" },
+  ];
+
   return (
-    <main className="p-8">
-      <div className="mb-6 flex items-end justify-between">
+    <main className="mx-auto max-w-7xl p-8">
+      <div className="mb-8 flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Foods</h1>
-          <p className="text-sm text-stone-500">Manage the menu shown in the mobile app</p>
+          <h1 className="text-4xl font-bold tracking-tight [font-family:var(--font-display),Georgia,serif]">Foods</h1>
+          <p className="mt-1 text-sm text-stone-500">Manage the dishes shown in the mobile app.</p>
         </div>
-        <span className="rounded-full bg-orange-100 px-3 py-1 text-sm font-medium text-orange-700">
-          {foods.length} dishes
-        </span>
+        <button
+          onClick={() => setShowForm(true)}
+          className="inline-flex items-center gap-2 rounded-md bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-orange-200 transition hover:from-orange-600 hover:to-orange-700"
+        >
+          <Icon name="plus" className="h-4 w-4" />
+          Add dish
+        </button>
       </div>
 
-      <form onSubmit={handleAdd} className="mb-6 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-        <h2 className="mb-3 font-semibold">Add new dish</h2>
-        <div className="flex flex-wrap gap-3">
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Food name (English)" className={`min-w-56 flex-1 ${input}`} />
-          <input value={nameKh} onChange={(e) => setNameKh(e.target.value)} placeholder="Khmer name" className={`min-w-56 flex-1 ${input}`} />
-          <input value={price} onChange={(e) => setPrice(e.target.value)} placeholder="Price ($)" type="number" step="0.01" min="0" className={`w-28 ${input}`} />
-          <select value={category} onChange={(e) => setCategory(e.target.value)} className={input}>
-            {categories.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-          <select value={spice} onChange={(e) => setSpice(e.target.value)} className={input}>
-            <option value="0">Not spicy</option>
-            <option value="1">Mild 🌶️</option>
-            <option value="2">Medium 🌶️🌶️</option>
-            <option value="3">Hot 🌶️🌶️🌶️</option>
-          </select>
-          <input value={prepMinutes} onChange={(e) => setPrepMinutes(e.target.value)} placeholder="Prep (min)" type="number" min="0" className={`w-28 ${input}`} />
-          <button type="submit" className="rounded-lg bg-orange-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-700">
-            + Add Food
-          </button>
-        </div>
-      </form>
+      <div className="mb-8 grid gap-4 sm:grid-cols-3">
+        {stats.map((st) => (
+          <div key={st.label} className="rounded-lg border border-orange-100 bg-white p-5 shadow-sm">
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium text-stone-500">{st.label}</p>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100 text-orange-600"><Icon name={st.icon} className="h-4 w-4" /></span>
+            </div>
+            <p className="mt-2 text-3xl font-semibold tracking-tight tabular-nums">{st.value}</p>
+          </div>
+        ))}
+      </div>
 
-      <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+      <div className="rounded-lg border border-orange-100 bg-white shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-orange-100 p-4">
+          <div className="relative w-72">
+            <Icon name="search" className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-stone-400" />
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search dishes"
+              className={`${input} pl-9`}
+            />
+          </div>
+          <div className="inline-flex rounded-md border border-orange-100 bg-orange-50/50 p-0.5">
+            {["All", ...categories].map((c) => (
+              <button
+                key={c}
+                onClick={() => setFilter(c)}
+                className={`rounded px-3 py-1.5 text-sm font-medium transition ${
+                  filter === c ? "bg-orange-600 text-white shadow-sm" : "text-stone-600 hover:text-orange-700"
+                }`}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <table className="w-full text-left text-sm">
-          <thead className="bg-stone-50 text-stone-500">
-            <tr>
+          <thead className="text-xs font-medium uppercase tracking-wider text-stone-500">
+            <tr className="border-b border-stone-200 bg-orange-50/40">
               <th className="px-5 py-3 font-medium">Dish</th>
               <th className="px-5 py-3 font-medium">Category</th>
-              <th className="px-5 py-3 font-medium">Price</th>
+              <th className="px-5 py-3 text-right font-medium">Price</th>
               <th className="px-5 py-3 font-medium">Spice</th>
-              <th className="px-5 py-3 font-medium">Prep</th>
+              <th className="px-5 py-3 font-medium">Prep time</th>
               <th className="px-5 py-3"></th>
             </tr>
           </thead>
-          <tbody>
-            {foods.map((food) => (
-              <tr key={food.id} className="border-t border-stone-100 transition hover:bg-orange-50/40">
-                <td className="px-5 py-4">
-                  <p className="font-medium">{food.name}</p>
-                  {food.nameKh && <p className="text-xs text-stone-500">{food.nameKh}</p>}
+          <tbody className="divide-y divide-stone-100">
+            {visible.map((food) => (
+              <tr key={food.id} className="group transition hover:bg-orange-50/40">
+                <td className="px-5 py-3.5">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-orange-50 text-orange-600">
+                      {food.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={food.image} alt={food.name} className="h-full w-full object-cover" />
+                      ) : (
+                        <Icon name="foods" className="h-5 w-5" />
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="truncate font-medium text-stone-900">{food.name}</p>
+                      {food.nameKh && <p className="truncate text-xs text-stone-500">{food.nameKh}</p>}
+                    </div>
+                  </div>
                 </td>
-                <td className="px-5 py-4">
-                  <span className={`rounded-full px-3 py-1 text-xs font-medium ${badge[food.category] ?? "bg-stone-100 text-stone-700"}`}>
+                <td className="px-5 py-3.5">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-stone-200 px-2.5 py-1 text-xs font-medium text-stone-700">
+                    <span className={`h-1.5 w-1.5 rounded-full ${dot[food.category] ?? "bg-stone-400"}`} />
                     {food.category}
                   </span>
                 </td>
-                <td className="px-5 py-4 font-semibold">${food.price.toFixed(2)}</td>
-                <td className="px-5 py-4">{food.spice ? "🌶️".repeat(food.spice) : "-"}</td>
-                <td className="px-5 py-4">{food.prepMinutes ? `${food.prepMinutes} min` : "-"}</td>
-                <td className="px-5 py-4 text-right">
-                  <button onClick={() => handleDelete(food.id)} className="rounded-lg px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50">
-                    Delete
+                <td className="px-5 py-3.5 text-right font-semibold tabular-nums text-orange-700">${food.price.toFixed(2)}</td>
+                <td className="px-5 py-3.5">
+                  <div className="flex gap-0.5">
+                    {[1, 2, 3].map((n) => (
+                      <Icon
+                        key={n}
+                        name="flame"
+                        className={`h-4 w-4 ${n <= food.spice ? "text-red-500" : "text-stone-200"}`}
+                      />
+                    ))}
+                  </div>
+                </td>
+                <td className="px-5 py-3.5 text-stone-600">
+                  {food.prepMinutes ? (
+                    <span className="inline-flex items-center gap-1.5">
+                      <Icon name="clock" className="h-4 w-4 text-stone-400" />
+                      {food.prepMinutes} min
+                    </span>
+                  ) : (
+                    "-"
+                  )}
+                </td>
+                <td className="px-5 py-3.5 text-right">
+                  <button
+                    onClick={() => handleDelete(food.id)}
+                    aria-label={`Delete ${food.name}`}
+                    className="rounded-md p-2 text-stone-400 opacity-0 transition hover:bg-red-50 hover:text-red-600 group-hover:opacity-100"
+                  >
+                    <Icon name="trash" className="h-4 w-4" />
                   </button>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-        {foods.length === 0 && <p className="p-8 text-center text-stone-500">No dishes yet. Add one above.</p>}
+
+        {visible.length === 0 && (
+          <div className="py-16 text-center">
+            <p className="font-medium text-stone-900">No dishes found</p>
+            <p className="mt-1 text-sm text-stone-500">Try a different search or filter.</p>
+          </div>
+        )}
+
+        <div className="border-t border-stone-200 px-5 py-3 text-sm text-stone-500">
+          Showing {visible.length} of {foods.length} dishes
+        </div>
       </div>
+
+      {showForm && (
+        <div className="fixed inset-0 z-50 flex justify-end bg-stone-950/40 backdrop-blur-[2px]" onClick={() => setShowForm(false)}>
+          <form
+            onSubmit={handleAdd}
+            onClick={(e) => e.stopPropagation()}
+            className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-stone-200 px-6 py-4">
+              <div>
+                <h2 className="text-lg font-semibold">Add dish</h2>
+                <p className="text-sm text-stone-500">Fill in the details below.</p>
+              </div>
+              <button type="button" onClick={() => setShowForm(false)} className="rounded-md p-2 text-stone-400 hover:bg-stone-100 hover:text-stone-900">
+                <Icon name="close" className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="flex-1 space-y-5 overflow-y-auto p-6">
+              <label className="block text-sm font-medium text-stone-700">
+                Name (English)
+                <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Royal Fish Amok" className={`${input} mt-1.5`} />
+              </label>
+              <label className="block text-sm font-medium text-stone-700">
+                Name (Khmer)
+                <input value={nameKh} onChange={(e) => setNameKh(e.target.value)} placeholder="អាម៉ុកត្រីបុរាណ" className={`${input} mt-1.5`} />
+              </label>
+              <label className="block text-sm font-medium text-stone-700">
+                Image URL
+                <input value={image} onChange={(e) => setImage(e.target.value)} placeholder="https://..." className={`${input} mt-1.5`} />
+                {image && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={image} alt="Preview" className="mt-3 h-32 w-full rounded-lg object-cover" />
+                )}
+              </label>
+              <div className="grid grid-cols-2 gap-4">
+                <label className="block text-sm font-medium text-stone-700">
+                  Price (USD)
+                  <input value={price} onChange={(e) => setPrice(e.target.value)} type="number" step="0.01" min="0" placeholder="0.00" className={`${input} mt-1.5`} />
+                </label>
+                <label className="block text-sm font-medium text-stone-700">
+                  Prep time (min)
+                  <input value={prepMinutes} onChange={(e) => setPrepMinutes(e.target.value)} type="number" min="0" placeholder="15" className={`${input} mt-1.5`} />
+                </label>
+              </div>
+              <label className="block text-sm font-medium text-stone-700">
+                Category
+                <select value={category} onChange={(e) => setCategory(e.target.value)} className={`${input} mt-1.5`}>
+                  {categories.map((c) => (
+                    <option key={c}>{c}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="block text-sm font-medium text-stone-700">
+                Spice level
+                <select value={spice} onChange={(e) => setSpice(e.target.value)} className={`${input} mt-1.5`}>
+                  <option value="0">Not spicy</option>
+                  <option value="1">Mild</option>
+                  <option value="2">Medium</option>
+                  <option value="3">Hot</option>
+                </select>
+              </label>
+            </div>
+
+            <div className="flex gap-3 border-t border-stone-200 bg-stone-50 px-6 py-4">
+              <button type="button" onClick={() => setShowForm(false)} className="flex-1 rounded-md border border-stone-300 bg-white py-2 text-sm font-medium text-stone-700 shadow-sm hover:bg-stone-50">
+                Cancel
+              </button>
+              <button type="submit" className="flex-1 rounded-md bg-orange-600 py-2 text-sm font-medium text-white shadow-sm hover:bg-orange-700">
+                Save dish
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </main>
   );
 }

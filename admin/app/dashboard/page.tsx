@@ -1,8 +1,10 @@
+import Icon from "../components/Icon";
+
 const stats = [
-  { label: "Today's Orders", value: "42", icon: "🧾", note: "+12% vs yesterday" },
-  { label: "Reservations", value: "18", icon: "📅", note: "5 pending" },
-  { label: "Revenue", value: "$1,284", icon: "💵", note: "+8% vs yesterday" },
-  { label: "Tables Free", value: "7 / 20", icon: "🪑", note: "2 rooms available" },
+  { label: "Today's orders", value: "42", icon: "orders", change: "+12%" },
+  { label: "Reservations", value: "18", icon: "reservations", change: "+4%" },
+  { label: "Revenue", value: "$1,284", icon: "dollar", change: "+8%" },
+  { label: "Tables available", value: "7 / 20", icon: "tables", change: "-2" },
 ];
 
 const recent = [
@@ -12,53 +14,61 @@ const recent = [
   { id: "#1039", customer: "Vuthy", total: "$9.50", status: "Served" },
 ];
 
-const statusStyle: Record<string, string> = {
-  Preparing: "bg-amber-100 text-amber-700",
-  Ready: "bg-sky-100 text-sky-700",
-  Served: "bg-emerald-100 text-emerald-700",
+const statusDot: Record<string, string> = {
+  Preparing: "bg-amber-500",
+  Ready: "bg-sky-500",
+  Served: "bg-emerald-500",
 };
 
 export default function DashboardPage() {
   return (
-    <main className="p-8">
-      <h1 className="text-2xl font-bold">Dashboard</h1>
-      <p className="mb-6 text-sm text-stone-500">Welcome back, Se Panha</p>
+    <main className="mx-auto max-w-7xl p-8">
+      <div className="mb-8">
+        <h1 className="text-4xl font-bold tracking-tight [font-family:var(--font-display),Georgia,serif]">Dashboard</h1>
+        <p className="mt-1 text-sm text-stone-500">Here is what is happening at the restaurant today.</p>
+      </div>
 
       <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-xl">
-              {s.icon}
+          <div key={s.label} className="rounded-lg border border-orange-100 bg-white p-5 shadow-sm">
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium text-stone-500">{s.label}</p>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100 text-orange-600"><Icon name={s.icon} className="h-4 w-4" /></span>
             </div>
-            <p className="text-sm text-stone-500">{s.label}</p>
-            <p className="text-2xl font-bold">{s.value}</p>
-            <p className="mt-1 text-xs text-emerald-600">{s.note}</p>
+            <p className="mt-2 text-3xl font-semibold tracking-tight tabular-nums">{s.value}</p>
+            <p className="mt-1 flex items-center gap-1 text-xs text-stone-500">
+              <Icon name="trend" className="h-3.5 w-3.5 text-emerald-600" />
+              <span className="font-medium text-emerald-600">{s.change}</span> vs yesterday
+            </p>
           </div>
         ))}
       </div>
 
-      <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-        <h2 className="mb-4 font-semibold">Recent Orders</h2>
+      <div className="rounded-lg border border-orange-100 bg-white shadow-sm">
+        <div className="border-b border-stone-200 px-5 py-4">
+          <h2 className="font-semibold">Recent orders</h2>
+        </div>
         <table className="w-full text-left text-sm">
-          <thead className="text-stone-500">
-            <tr className="border-b border-stone-100">
-              <th className="py-2 font-medium">Order</th>
-              <th className="py-2 font-medium">Customer</th>
-              <th className="py-2 font-medium">Total</th>
-              <th className="py-2 font-medium">Status</th>
+          <thead className="bg-orange-50/40 text-xs uppercase tracking-wider text-stone-500">
+            <tr className="border-b border-stone-200">
+              <th className="px-5 py-3 font-medium">Order</th>
+              <th className="px-5 py-3 font-medium">Customer</th>
+              <th className="px-5 py-3 font-medium">Status</th>
+              <th className="px-5 py-3 text-right font-medium">Total</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-stone-100">
             {recent.map((o) => (
-              <tr key={o.id} className="border-b border-stone-100 last:border-0">
-                <td className="py-3 font-medium">{o.id}</td>
-                <td className="py-3">{o.customer}</td>
-                <td className="py-3">{o.total}</td>
-                <td className="py-3">
-                  <span className={`rounded-full px-3 py-1 text-xs font-medium ${statusStyle[o.status]}`}>
+              <tr key={o.id} className="transition hover:bg-orange-50/40">
+                <td className="px-5 py-3.5 font-medium">{o.id}</td>
+                <td className="px-5 py-3.5 text-stone-600">{o.customer}</td>
+                <td className="px-5 py-3.5">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-stone-200 px-2.5 py-1 text-xs font-medium text-stone-700">
+                    <span className={`h-1.5 w-1.5 rounded-full ${statusDot[o.status]}`} />
                     {o.status}
                   </span>
                 </td>
+                <td className="px-5 py-3.5 text-right font-medium tabular-nums">{o.total}</td>
               </tr>
             ))}
           </tbody>
